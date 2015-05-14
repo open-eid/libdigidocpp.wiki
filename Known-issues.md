@@ -1,0 +1,1 @@
+- TSL -s with xpath are not supported, for example Sweden and UK (IB-3962)
