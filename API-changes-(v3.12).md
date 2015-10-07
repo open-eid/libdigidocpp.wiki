@@ -1,6 +1,6 @@
 The following section provides overview of changes in the API of Libdigidocpp library, version 3.12.
 
-* Container class was made abstract - possibility to extend additional implementations: BDoc, DDoc, RDoc (service). For example:
+* Container class made abstract - possibility to extend additional implementations BDoc, DDoc, RDoc (service). For example:
 
 ```c++
 // Register implementation
