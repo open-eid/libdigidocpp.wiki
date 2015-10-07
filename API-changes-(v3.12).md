@@ -1,4 +1,5 @@
-The following section provides overview of changes in the API of Libdigidocpp library, version 3.12.
+## API changes in v3.12 of Libdigidocpp library
+In the following list, overview of changes in the API of Libdigidocpp library's version 3.12 is provided.
 
 * Container class made abstract - possibility to extend additional implementations BDoc, DDoc, RDoc (service). For example:
 
@@ -11,7 +12,7 @@ The following section provides overview of changes in the API of Libdigidocpp li
     static Container* open(const std::string &path);
 ```
 
-* Signature profile selection moved to Signer class - cleaner API, remove dublicate symbols
+* Signature profile selection moved to Signer class - cleaner API, remove duplicate symbols
 
 * Merged Conf/XmlConf versioned classes - cleaner code
 
@@ -54,7 +55,7 @@ std::vector<unsigned char> sign(const std::string &method, const std::vector<uns
 
 ***
 
-For integrator to take correct time:
+Made it clearer for the integrator to use correct signatrue creation time value:
 ```c++
     std::string trustedSigningTime() const override;
 ```
@@ -76,25 +77,49 @@ For integrator to take correct time:
 ***
 
 ```c++
--          virtual X509Cert TSACertificate() const;
--          virtual std::string TSATime() const;
-+          virtual X509Cert ArchiveTimeStampCertificate() const;
-+          virtual std::string ArchiveTimeStampTime() const;
+-  virtual X509Cert TSACertificate() const;
+-  virtual std::string TSATime() const;
++  virtual X509Cert ArchiveTimeStampCertificate() const;
++  virtual std::string ArchiveTimeStampTime() const;
 ```
 
 ***
 
 ```c++
--          virtual X509Cert TSCertificate() const;
--          virtual std::string TSTime() const;
-+          virtual X509Cert TimeStampCertificate() const;
-+          virtual std::string TimeStampTime() const;
+-  virtual X509Cert TSCertificate() const;
+-  virtual std::string TSTime() const;
++  virtual X509Cert TimeStampCertificate() const;
++  virtual std::string TimeStampTime() const;
 ```
 
-* Remove BDOC 1.0 residue
-    BDocPrivate(): mimetype(BDoc::ASIC_MIMETYPE) {}
+***
 
+```c++
+virtual void extendSignatureProfile(const std::string &profile);
+```
+
+* Removed BDOC 1.0 residue code
+```c++
+BDocPrivate(): mimetype(BDoc::ASIC_MIMETYPE) {}
+```
 
 * Made PKCS12Signer class public
 
 * Made CNGSigner class public, renamed to WinSigner
+
+* Added support for signing in web browser (two-step signing), for example:
+
+  - In container class, prepare signature XML structure:
+  ```c++
+  virtual Signature* prepareSignature(Signer *signer) = 0;
+  ```
+  - In Signature class, get the hash to be signed in browser:
+  ```c++
+  virtual std::vector<unsigned char> dataToSign() const = 0; 
+  ```
+  - Sign the hash in browser
+  - Add RSA signature value to the signature XML structure:
+  ```c++
+  virtual void setSignatureValue(const std::vector<unsigned char> &signatureValue) = 0;
+  ```                  
+
