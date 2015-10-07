@@ -111,7 +111,7 @@ In the following list, overview of changes in the API of Libdigidocpp library's 
 
 * Added support for signing in web browser (two-step signing), for example:
 
-  - In container class, prepare signature XML structure:
+  - In Container class, prepare signature XML structure:
   ```c++
   virtual Signature* prepareSignature(Signer *signer) = 0;
   ```
