@@ -1,4 +1,4 @@
-## API changes in v3.12 of Libdigidocpp library
+
 In the following list, overview of changes in the API of Libdigidocpp library's version 3.12 is provided.
 
 * Container class made abstract - possibility to extend additional implementations BDoc, DDoc, RDoc (service). For example:
