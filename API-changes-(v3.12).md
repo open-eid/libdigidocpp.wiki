@@ -94,20 +94,18 @@ In the following list, overview of changes in the API of Libdigidocpp library's 
   +  virtual std::string TimeStampTime() const;
   ```
 
-  ***
-
-  ```c++
-  virtual void extendSignatureProfile(const std::string &profile);
-  ```
-
 * Removed BDOC 1.0 residue code
   ```c++
   BDocPrivate(): mimetype(BDoc::ASIC_MIMETYPE) {}
   ```
 
-* Made PKCS12Signer class public
-
-* Made CNGSigner class public, renamed to WinSigner
+* Made existing classes/methods public:
+  * PKCS12Signer class
+  * CNGSigner class, renamed to WinSigner
+  * Method extendSignatureProfile():
+  ```c++
+  virtual void extendSignatureProfile(const std::string &profile);
+  ```
 
 * Added support for signing in web browser (two-step signing), for example:
 
