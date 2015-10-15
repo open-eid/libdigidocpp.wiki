@@ -14,8 +14,7 @@ Here is list for integrators to adopt new changes.
 * Merged Conf(V2/V3/V4) and XmlConf(V2/V3/V4) versioned classes
 * Removed deprecated with typo enum Exception::RefereneceDigestWeak
 * Removed unused enum Signature::Validate and parameter from Signature::validate()
-* Made it clearer for the integrator to use correct signatrue creation time value:
-
+* Made it clearer for the integrator to use correct signature creation time value:
   ```c++
   + std::string Signature::trustedSigningTime() const;
   ```
@@ -47,7 +46,7 @@ Here is list for integrators to adopt new changes.
   + std::string Signature::ArchiveTimeStampTime() const;
 
   - void Signer::sign(const std::string &method, const std::vector<unsigned char> &digest, std::vector<unsigned char> &signature); 
-  - std::vector<unsigned char> Signer::sign(const std::string &method, const std::vector<unsigned char> &digest) const;
+  + std::vector<unsigned char> Signer::sign(const std::string &method, const std::vector<unsigned char> &digest) const;
   ```
 
 * Added additional Signer class implementations (currently was available only PKCS11Signer):
@@ -78,7 +77,6 @@ Here is list for integrators to adopt new changes.
 
 * Container class made abstract - possibility to extend additional implementations.
   Currently internally implemented BDoc, DDoc, RDoc (service). For example:
-
   ```c++
   // Register implementation
   + static void Container::addContainerImplementation();
