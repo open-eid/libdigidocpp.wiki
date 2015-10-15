@@ -12,7 +12,7 @@ Here is list for integrators to adopt new changes.
   ```
 
 * Merged Conf(V2/V3/V4) and XmlConf(V2/V3/V4) versioned classes
-* Removed deprecated enum Exception::RefereneceDigestWeak
+* Removed deprecated with typo enum Exception::RefereneceDigestWeak
 * Removed unused enum Signature::Validate and parameter from Signature::validate()
 * Made it clearer for the integrator to use correct signatrue creation time value:
 
