@@ -50,7 +50,7 @@ Here is list for integrators to adopt new changes.
   - std::vector<unsigned char> Signer::sign(const std::string &method, const std::vector<unsigned char> &digest) const;
   ```
 
-* Added additional Signer class implementations (currently available only PKCS11Signer):
+* Added additional Signer class implementations (currently was available only PKCS11Signer):
   ```c++
   + PKCS12Signer::PKCS12Signer(const std::string &path, const std::string &pass);
   + WinSigner::WinSigner(const std::string &pin = "", bool selectFirst = false);
