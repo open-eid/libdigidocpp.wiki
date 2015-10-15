@@ -86,6 +86,11 @@ Here is list for integrators to adopt new changes.
   // Backend Open/Create selects implementation by filename (Last BDoc)
   + static Container* Container::create(const std::string &path);
   + static Container* Container::open(const std::string &path);
+
+  // Custom container implements static methods.
+  // Looks path parameter and if file is not handled return nullptr
+  + static Container* Custom::createInternal(const std::string &path);
+  + static Container* Custom::openInternal(const std::string &path);
   ```
 
 * Signature profile selection moved to Signer class - cleaner API, remove duplicate symbols
