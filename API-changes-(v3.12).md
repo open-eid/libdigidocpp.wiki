@@ -1,124 +1,91 @@
-
-In the following list, overview of changes in the API of Libdigidocpp library's version 3.12 is provided:
-
-* Container class made abstract - possibility to extend additional implementations BDoc, DDoc, RDoc (service). For example:
-
-  ```c++
-  // Register implementation
-    static void addContainerImplementation();
-
-  // Backend Open/Create selects implementation by filename (Last BDoc)
-    static Container* create(const std::string &path);
-    static Container* open(const std::string &path);
-  ```
-
-* Signature profile selection moved to Signer class - cleaner API, remove duplicate symbols
-
-* Merged Conf/XmlConf versioned classes - cleaner code
+# Transition to 3.12 API&ABI
+libdigidocpp contains changes that break existing code. SO name has increased from 0 to 1.
+Here is list for integrators to adopt new changes.
 
 * Removed deprecated function
-
-  Function:
   ```c++
-  void digidoc::initializeEx(const string &appInfo, initCallBack callBack) 
+  void digidoc::initializeEx(const string &appInfo = "libdigidocpp", initCallBack callBack = nullptr);
   ```
-  was merged with: 
+  and was merged with: 
   ```c++
-  void digidoc::initialize(const string &appInfo, initCallBack callBack)
-  ```
-* Fixed typo: RefereneceDigestWeak -> ReferenceDigestWeak
-
-* Removed unused variable enum Validate
-
-* Refactored code (to follow C++ convention)
-  ```c++
-  // Previous API
-  void sign(const std::string &method, const std::vector<unsigned char> &digest,
-  std::vector<unsigned char> &signature) override; 
-  ```
-  ```c++
-  // New API
-  std::vector<unsigned char> sign(const std::string &method, const std::vector<unsigned char> &digest) const   override;
+  void digidoc::initialize(const string &appInfo = "libdigidocpp", initCallBack callBack = nullptr);
   ```
 
-* Renamed symbols
+* Merged Conf(V2/V3/V4) and XmlConf(V2/V3/V4) versioned classes
+* Removed deprecated enum Exception::RefereneceDigestWeak
+* Removed unused enum Signature::Validate and parameter from Signature::validate()
+* Made it clearer for the integrator to use correct signatrue creation time value:
 
   ```c++
-  -    void addRawSignature(std::istream &sigdata) override;
-  +    void addAdESSignature(std::istream &sigdata) override;
+  + std::string Signature::trustedSigningTime() const;
   ```
 
-  ***
-
+* Renamed symbols to make more understandable 
   ```c++
-  -    std::string signingTime() const override;
-  +    std::string claimedSigningTime() const override;
+  - void Container::addRawSignature(std::istream &sigdata);
+  + void Container::addAdESSignature(std::istream &sigdata);
+
+  - std::string Signature::signingTime() const;
+  + std::string Signature::claimedSigningTime() const;
+
+  - std::vector<unsigned char> Signature::nonce() const;
+  + std::vector<unsigned char> Signature::OCSPNonce() const;
+
+  - std::string Signature::producedAt() const;
+  + std::string Signature::OCSPProducedAt() const;
+
+  - X509Cert Signature::TSCertificate() const;
+  + X509Cert Signature::TimeStampCertificate() const;
+
+  - std::string Signature::TSTime() const;
+  + std::string Signature::TimeStampTime() const;
+
+  - X509Cert Signature::TSACertificate() const;
+  + X509Cert Signature::ArchiveTimeStampCertificate() const;
+
+  - std::string Signature::TSATime() const;
+  + std::string Signature::ArchiveTimeStampTime() const;
+
+  - void Signer::sign(const std::string &method, const std::vector<unsigned char> &digest, std::vector<unsigned char> &signature); 
+  - std::vector<unsigned char> Signer::sign(const std::string &method, const std::vector<unsigned char> &digest) const;
   ```
 
-  ***
-
-  Made it clearer for the integrator to use correct signatrue creation time value:
+* Added additional Signer class implementations (currently available only PKCS11Signer):
   ```c++
-    std::string trustedSigningTime() const override;
-  ```
-
-  ***
-
-  ```c++
-  -    std::vector<unsigned char> nonce() const override;
-  +    std::vector<unsigned char> OCSPNonce() const override;
-  ```
-
-  ***
-
-  ```c++
-  -    std::string producedAt() const override;
-  +    std::string OCSPProducedAt() const override;
-  ```
-
-  ***
-
-  ```c++
-  -  virtual X509Cert TSACertificate() const;
-  -  virtual std::string TSATime() const;
-  +  virtual X509Cert ArchiveTimeStampCertificate() const;
-  +  virtual std::string ArchiveTimeStampTime() const;
-  ```
-
-  ***
-
-  ```c++
-  -  virtual X509Cert TSCertificate() const;
-  -  virtual std::string TSTime() const;
-  +  virtual X509Cert TimeStampCertificate() const;
-  +  virtual std::string TimeStampTime() const;
-  ```
-
-* Removed BDOC 1.0 residue code
-  ```c++
-  BDocPrivate(): mimetype(BDoc::ASIC_MIMETYPE) {}
-  ```
-
-* Made existing classes/methods public:
-  * PKCS12Signer class
-  * CNGSigner class, renamed to WinSigner
-  * Method extendSignatureProfile():
-  ```c++
-  virtual void extendSignatureProfile(const std::string &profile);
+  + PKCS12Signer::PKCS12Signer();
+  + WinSigner::WinSigner();
   ```
 
 * Added support for signing in web browser (two-step signing), for example:
 
   - In Container class, prepare signature XML structure:
   ```c++
-  virtual Signature* prepareSignature(Signer *signer) = 0;
+  + virtual Signature* Container::prepareSignature(Signer *signer);
   ```
   - In Signature class, get the hash to be signed in browser:
   ```c++
-  virtual std::vector<unsigned char> dataToSign() const = 0; 
+  + std::vector<unsigned char> Signature::dataToSign() const;
   ```
   - Sign the hash in browser
   - Add RSA signature value to the signature XML structure:
   ```c++
-  virtual void setSignatureValue(const std::vector<unsigned char> &signatureValue) = 0;
-  ```                  
+  + void Signature::setSignatureValue(const std::vector<unsigned char> &signatureValue);
+  ```
+  * Add revocation info to Signature object:
+  ```c++
+  + void Signature::extendSignatureProfile(const std::string &profile);
+  ```
+
+* Container class made abstract - possibility to extend additional implementations.
+  Currently internally implemented BDoc, DDoc, RDoc (service). For example:
+
+  ```c++
+  // Register implementation
+  + static void Container::addContainerImplementation();
+
+  // Backend Open/Create selects implementation by filename (Last BDoc)
+  + static Container* Container::create(const std::string &path);
+  + static Container* Container::open(const std::string &path);
+  ```
+
+* Signature profile selection moved to Signer class - cleaner API, remove duplicate symbols
