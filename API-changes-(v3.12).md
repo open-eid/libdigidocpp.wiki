@@ -52,8 +52,8 @@ Here is list for integrators to adopt new changes.
 
 * Added additional Signer class implementations (currently available only PKCS11Signer):
   ```c++
-  + PKCS12Signer::PKCS12Signer();
-  + WinSigner::WinSigner();
+  + PKCS12Signer::PKCS12Signer(const std::string &path, const std::string &pass);
+  + WinSigner::WinSigner(const std::string &pin = "", bool selectFirst = false);
   ```
 
 * Added support for signing in web browser (two-step signing), for example:
