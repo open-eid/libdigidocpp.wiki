@@ -70,7 +70,7 @@ Here is list for integrators to adopt new changes. Doxygen documentation is avai
   ```c++
   + void Signature::setSignatureValue(const std::vector<unsigned char> &signatureValue);
   ```
-  * Add revocation info to Signature object:
+  * Add revocation info to `Signature` object:
   ```c++
   + void Signature::extendSignatureProfile(const std::string &profile);
   ```
