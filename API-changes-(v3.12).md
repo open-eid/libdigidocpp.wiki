@@ -1,5 +1,5 @@
 # Transition to 3.12 API&ABI
-libdigidocpp contains changes that break existing code. SO name has increased from 0 to 1.
+libdigidocpp 3.12 contains changes that break existing code. SO name has increased from 0 to 1.
 Here is list for integrators to adopt new changes. Doxygen documentation http://open-eid.github.io/libdigidocpp/v3.12/
 
 * Removed deprecated function
