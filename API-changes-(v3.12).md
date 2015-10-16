@@ -1,6 +1,6 @@
 # Transition to 3.12 API&ABI
-libdigidocpp 3.12 contains changes that break existing code. SO name has increased from 0 to 1.
-Here is list for integrators to adopt new changes. Doxygen documentation http://open-eid.github.io/libdigidocpp/v3.12/
+libdigidocpp 3.12 contains changes that break existing code. _soname_ has increased from 0 to 1.
+Here is list for integrators to adopt new changes. Doxygen documentation is available at https://open-eid.github.io/libdigidocpp/v3.12/
 
 * Removed deprecated function
   ```c++
@@ -11,9 +11,9 @@ Here is list for integrators to adopt new changes. Doxygen documentation http://
   void digidoc::initialize(const string &appInfo = "libdigidocpp", initCallBack callBack = nullptr);
   ```
 
-* Merged Conf(V2/V3/V4) and XmlConf(V2/V3/V4) versioned classes
-* Removed deprecated with typo enum Exception::RefereneceDigestWeak
-* Removed unused enum Signature::Validate and parameter from Signature::validate()
+* Merged `Conf(V2|V3|V4)` and `XmlConf(V2|V3|V4)` versioned classes
+* Removed deprecated with typo enum `Exception::RefereneceDigestWeak`
+* Removed unused `enum Signature::Validate` and parameter from `Signature::validate()`
 * Made it clearer for the integrator to use correct signature creation time value:
   ```c++
   + std::string Signature::trustedSigningTime() const;
@@ -49,7 +49,7 @@ Here is list for integrators to adopt new changes. Doxygen documentation http://
   + std::vector<unsigned char> Signer::sign(const std::string &method, const std::vector<unsigned char> &digest) const;
   ```
 
-* Added additional Signer class implementations (currently was available only PKCS11Signer):
+* Added additional `Signer` class implementations (currently was available only `PKCS11Signer`):
   ```c++
   + PKCS12Signer::PKCS12Signer(const std::string &path, const std::string &pass);
   + WinSigner::WinSigner(const std::string &pin = "", bool selectFirst = false);
@@ -76,7 +76,7 @@ Here is list for integrators to adopt new changes. Doxygen documentation http://
   ```
 
 * Container class made abstract - possibility to extend additional implementations.
-  Currently internally implemented BDoc, DDoc, RDoc (service). For example:
+  Currently internally implemented `BDoc`, `DDoc`, `RDoc` (service). For example:
   ```c++
   // Register implementation
   + template<class T>
@@ -92,4 +92,4 @@ Here is list for integrators to adopt new changes. Doxygen documentation http://
   + static Container* Custom::openInternal(const std::string &path);
   ```
 
-* Signature profile selection moved to Signer class - cleaner API, remove duplicate symbols
+* Signature profile selection moved to `Signer` class - cleaner API, remove duplicate symbols
