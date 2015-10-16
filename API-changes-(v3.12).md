@@ -79,6 +79,7 @@ Here is list for integrators to adopt new changes. Doxygen documentation http://
   Currently internally implemented BDoc, DDoc, RDoc (service). For example:
   ```c++
   // Register implementation
+  + template<class T>
   + static void Container::addContainerImplementation();
 
   // Backend Open/Create selects implementation by filename (Last BDoc)
