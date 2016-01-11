@@ -1,0 +1,11 @@
+Libdigidocpp library uses different trusted certification chain management mechanisms in case of different file formats. Adding support for ESTEID-SK 2015 depends on the library's settings and the format.
+
+### BDOC 2.1 (ASiC-E) format
+In case of BDOC 2.1 format, the certificates trust management is done directly by Libdigidocpp library by using **TSL trust lists**. Supporting ESTEID-SK 2015 depends on the following settings:
+* If automatic TSL updating is enabled then the library's user doesn't have to make any changes. The appropriate TSL version is loaded automatically by the library. 
+* If TSL automatic updates are not enabled then the library's user must download newer version of Estonian TSL (containing ESTEID-SK 2015 information) from http://sr.riik.ee/tsl/estonian-tsl.xml and add the file manually to the Libdigidocpp TSL cache location. 
+
+Information about setting automatic updates and TSL cache location is provided in Libdigidocpp documentation, see [Trust anchor/TSL settings](http://open-eid.github.io/libdigidocpp/manual.html#CA-settings). 
+
+### DDOC (DIGIDOC-XML 1.3) format
+In case of DDOC (DIGIDOC-XML 1.3) format, Libdigidocpp uses **CDigiDoc** library (also known as Libdigidoc) as a base library for handling digitally signed documents. In order to add ESTEID-SK 2015 support, please refer to respective [configuration instructions for CDigiDoc library](https://github.com/open-eid/libdigidoc/wiki/Adding-support-for-ESTEID-SK-2015-certification-chain). 
