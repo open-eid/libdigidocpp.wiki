@@ -1,3 +1,7 @@
+## Libdigidocpp versions 3.12 and newer
+Support for ESTEID-SK 2015 certification chain is already included in Libdigidocpp library's versions 3.12 and above, no additional configuration is necessary. 
+
+## Libdigidocpp versions older than 3.12 
 Libdigidocpp library uses different trusted certification chain management mechanisms in case of different file formats. Adding support for ESTEID-SK 2015 depends on the library's settings and the format.
 
 ### BDOC 2.1 (ASiC-E) format
