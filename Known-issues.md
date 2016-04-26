@@ -1,2 +1,1 @@
 - TSL -s with xpath are not supported, for example Sweden and UK (IB-3962)
-- TSL over https behind proxy gives error on TSL update on some proxy solutions (IB-4122)
