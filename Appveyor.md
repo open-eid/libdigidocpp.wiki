@@ -11,14 +11,37 @@
     install:
     - ps: >-
         git submodule -q update --init --recursive
-        choco install swig -y > $null
-        choco install doxygen.portable -y > $null
+        choco install swig doxygen.portable -y > $null
+    
+        function GetUninstallString($productName) {
+            $x64items = @(Get-ChildItem "HKLM:SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall")
+            ($x64items + @(Get-ChildItem "HKLM:SOFTWARE\wow6432node\Microsoft\Windows\CurrentVersion\Uninstall") `
+                | ForEach-object { Get-ItemProperty Microsoft.PowerShell.Core\Registry::$_ } `
+                | Where-Object { $_.DisplayName -and $_.DisplayName.Contains($productName) } `
+                | Select UninstallString).UninstallString
+        }
+    
+        function UninstallOpenSSL($productName) {
+            $uninstaller = GetUninstallString $productName
+            if($uninstaller) {
+                Write-Host "Uninstalling $productName..." -NoNewline
+                "$uninstaller /silent" | out-file "$env:temp\uninstall.cmd" -Encoding ASCII
+                & "$env:temp\uninstall.cmd"
+                del "$env:temp\uninstall.cmd"
+                Write-Host "OK"
+            }
+        }
+    
+        if ( Test-Path "C:\Program Files (x86)\MSBuild\14.0\bin\msbuild.exe" ) {
+          UninstallOpenSSL "OpenSSL 1.0.2h Light (32-bit)"
+          UninstallOpenSSL "OpenSSL 1.0.2h Light (64-bit)"
+          & .\prepare_win_build_environment.ps1 -openssl -vstarget 14
+        }
+    
         If ( Test-Path "C:\build") {
           echo "Using build cache"
         } elseif ( Test-Path "C:\Program Files (x86)\MSBuild\14.0\bin\msbuild.exe" ) {
-          & .\prepare_win_build_environment.ps1 -xerces -xalan -xmlsec -xsd -zlib `
-            -msbuild "C:\Program Files (x86)\MSBuild\14.0\bin\msbuild.exe" `
-            -VSINSTALLDIR "C:\Program Files (x86)\Microsoft Visual Studio 14.0"
+          & .\prepare_win_build_environment.ps1 -xerces -xalan -xmlsec -xsd -zlib -vstarget 14
         } else {
           & .\prepare_win_build_environment.ps1 -xerces -xalan -xmlsec -xsd -zlib
         }
@@ -35,7 +58,8 @@
         } else {
           $env:VER_SUFFIX=".VS120"
           & .\build.ps1 -msiversion $env:APPVEYOR_BUILD_VERSION `
-            -doxygen C:/ProgramData/chocolatey/bin/doxygen.exe
+            -doxygen C:/ProgramData/chocolatey/bin/doxygen.exe `
+            -swig C:/ProgramData/chocolatey/bin/swig.exe
         }
     artifacts:
     - path: '*.msi'
