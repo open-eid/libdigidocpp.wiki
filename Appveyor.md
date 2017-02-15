@@ -1,4 +1,4 @@
-    version: 3.12.3.{build}
+    version: 3.13.0.{build}
     branches:
       except:
       - coverity_scan
@@ -7,7 +7,7 @@
     - Visual Studio 2013
     environment:
       BUILD_NUMBER: $(APPVEYOR_BUILD_NUMBER)
-      APPVEYOR_CACHE_ENTRY_ZIP_ARGS: -t7z -m0=lzma -mx=9
+      APPVEYOR_CACHE_ENTRY_ZIP_ARGS: -t7z
       RUN_TESTS: ALL
     install:
     - ps: >-
@@ -15,41 +15,29 @@
     
         choco install swig doxygen.portable -y > $null
     
-        function GetUninstallString($productName) {
-            $x64items = @(Get-ChildItem "HKLM:SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall")
-            ($x64items + @(Get-ChildItem "HKLM:SOFTWARE\wow6432node\Microsoft\Windows\CurrentVersion\Uninstall") `
-                | ForEach-object { Get-ItemProperty Microsoft.PowerShell.Core\Registry::$_ } `
-                | Where-Object { $_.DisplayName -and $_.DisplayName.Contains($productName) } `
-                | Select UninstallString).UninstallString
-        }
+        Remove-Item -Recurse -Force C:\OpenSSL-Win32
     
-        function UninstallOpenSSL($productName) {
-            $uninstaller = GetUninstallString $productName
-            if($uninstaller) {
-                Write-Host "Uninstalling $productName..." -NoNewline
-                "$uninstaller /silent" | out-file "$env:temp\uninstall.cmd" -Encoding ASCII
-                & "$env:temp\uninstall.cmd"
-                del "$env:temp\uninstall.cmd"
-                Write-Host "OK"
-            }
-        }
+        Remove-Item -Recurse -Force C:\OpenSSL-Win64
     
         If ( Test-Path "C:\build") {
           echo "Using build cache"
+          Copy-Item c:\OpenSSL-Win32.build c:\OpenSSL-Win32 -recurse
+          Copy-Item c:\OpenSSL-Win64.build c:\OpenSSL-Win64 -recurse
         } elseif ( Test-Path "C:\Program Files (x86)\MSBuild\14.0\bin\msbuild.exe" ) {
-          & .\prepare_win_build_environment.ps1 -xerces -xalan -xmlsec -xsd -zlib -vstarget 14
+          echo "Preparing VS2015"
+          & .\prepare_win_build_environment.ps1 -openssl -xerces -xalan -xmlsec -xsd -zlib -vstarget 14
+          Copy-Item c:\OpenSSL-Win32 c:\OpenSSL-Win32.build -recurse
+          Copy-Item c:\OpenSSL-Win64 c:\OpenSSL-Win64.build -recurse
         } else {
-          & .\prepare_win_build_environment.ps1 -xerces -xalan -xmlsec -xsd -zlib
+          echo "Preparing VS2013"
+          & .\prepare_win_build_environment.ps1 -openssl -xerces -xalan -xmlsec -xsd -zlib
+          Copy-Item c:\OpenSSL-Win32 c:\OpenSSL-Win32.build -recurse
+          Copy-Item c:\OpenSSL-Win64 c:\OpenSSL-Win64.build -recurse
         }
-    
-        if ( Test-Path "C:\Program Files (x86)\MSBuild\14.0\bin\msbuild.exe" ) {
-          UninstallOpenSSL "OpenSSL 1.0.2h Light (32-bit)"
-          UninstallOpenSSL "OpenSSL 1.0.2h Light (64-bit)"
-          UninstallOpenSSL "OpenSSL 1.0.2j Light (32-bit)"
-          UninstallOpenSSL "OpenSSL 1.0.2j Light (64-bit)"
-          & .\prepare_win_build_environment.ps1 -openssl -vstarget 14
-        }
-    cache: C:\build -> prepare_win_build_environment.ps1
+    cache:
+    - C:\build -> prepare_win_build_environment.ps1
+    - C:\OpenSSL-Win32.build -> prepare_win_build_environment.ps1
+    - C:\OpenSSL-Win64.build -> prepare_win_build_environment.ps1
     build_script:
     - ps: >-
         if ( Test-Path "C:\Program Files (x86)\MSBuild\14.0\bin\msbuild.exe" ) {
@@ -57,7 +45,7 @@
           & .\build.ps1 -msiversion $env:APPVEYOR_BUILD_VERSION `
             -doxygen C:/ProgramData/chocolatey/bin/doxygen.exe `
             -swig C:/ProgramData/chocolatey/bin/swig.exe `
-            -boost C:/Libraries/boost_1_60_0 `
+            -boost C:/Libraries/boost_1_63_0 `
             -msbuild "C:\Program Files (x86)\MSBuild\14.0\bin\msbuild.exe" `
             -vcdir "C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC"
         } else {
@@ -65,7 +53,7 @@
           & .\build.ps1 -msiversion $env:APPVEYOR_BUILD_VERSION `
             -doxygen C:/ProgramData/chocolatey/bin/doxygen.exe `
             -swig C:/ProgramData/chocolatey/bin/swig.exe `
-            -boost C:/Libraries/boost_1_60_0
+            -boost C:/Libraries/boost_1_63_0
         }
     test_script:
     - ps: >-
