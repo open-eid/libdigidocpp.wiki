@@ -1,3 +1,4 @@
+```
 version: 3.13.1.{build}
 branches:
   except:
@@ -119,3 +120,4 @@ test_script:
 artifacts:
 - path: '*.msi'
   name: MSI
+```
