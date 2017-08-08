@@ -1,5 +1,5 @@
 ```
-version: 3.13.1.{build}
+version: 3.13.2.{build}
 branches:
   except:
   - coverity_scan
@@ -14,31 +14,34 @@ install:
 - ps: >-
     git submodule -q update --init --recursive
 
+    if ( Test-Path "C:\Program Files (x86)\MSBuild\14.0\bin\msbuild.exe" ) {
+      $vstarget="14"
+    } else {
+      $vstarget="12"
+    }
+
     choco install swig doxygen.portable -y > $null
 
     Remove-Item -Recurse -Force C:\OpenSSL-Win32
 
     Remove-Item -Recurse -Force C:\OpenSSL-Win64
 
-    If ( Test-Path "C:\build") {
-      echo "Using build cache"
+    If ( Test-Path "C:\OpenSSL-Win32.build") {
       Copy-Item c:\OpenSSL-Win32.build c:\OpenSSL-Win32 -recurse
       Copy-Item c:\OpenSSL-Win64.build c:\OpenSSL-Win64 -recurse
-    } elseif ( Test-Path "C:\Program Files (x86)\MSBuild\14.0\bin\msbuild.exe" ) {
-      echo "Preparing VS2015"
-      & .\prepare_win_build_environment.ps1 -openssl -xerces -xalan -xmlsec -xsd -zlib -vstarget 14
-      Copy-Item c:\OpenSSL-Win32 c:\OpenSSL-Win32.build -recurse
-      Copy-Item c:\OpenSSL-Win64 c:\OpenSSL-Win64.build -recurse
     } else {
-      echo "Preparing VS2013"
-      & .\prepare_win_build_environment.ps1 -openssl -xerces -xalan -xmlsec -xsd -zlib
+      & .\prepare_win_build_environment.ps1 -openssl -vstarget $vstarget
       Copy-Item c:\OpenSSL-Win32 c:\OpenSSL-Win32.build -recurse
       Copy-Item c:\OpenSSL-Win64 c:\OpenSSL-Win64.build -recurse
     }
+
+    If (!(Test-Path "C:\build")) {
+      & .\prepare_win_build_environment.ps1 -xerces -xalan -xmlsec -xsd -zlib -vstarget $vstarget
+    }
 cache:
-- C:\build -> prepare_win_build_environment.ps1
 - C:\OpenSSL-Win32.build -> prepare_win_build_environment.ps1
 - C:\OpenSSL-Win64.build -> prepare_win_build_environment.ps1
+- C:\build -> prepare_win_build_environment.ps1
 build_script:
 - ps: >-
     if ( Test-Path "C:\Program Files (x86)\MSBuild\14.0\bin\msbuild.exe" ) {
