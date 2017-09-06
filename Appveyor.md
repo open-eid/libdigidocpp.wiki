@@ -66,8 +66,6 @@ test_script:
 
     # Publish/Upload the results to AppVeyor (Tests tab in UI)
 
-    <#
-
     function UploadTest($testresult) {
       # Read and parse the Boost XML results
       $content = [xml](Get-Content -Path $testresult)
@@ -126,8 +124,6 @@ test_script:
     UploadTest ".\x64Debug\test\libdigidocpp.xml"
 
     UploadTest ".\x64RelWithDebInfo\test\libdigidocpp.xml"
-
-    #>
 artifacts:
 - path: '*.msi'
   name: MSI
