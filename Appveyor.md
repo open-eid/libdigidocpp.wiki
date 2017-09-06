@@ -35,8 +35,12 @@ install:
       Copy-Item c:\OpenSSL-Win64 c:\OpenSSL-Win64.build -recurse
     }
 
-    If (!(Test-Path "C:\build")) {
-      & .\prepare_win_build_environment.ps1 -xerces -xalan -xmlsec -xsd -zlib -vstarget $vstarget
+    If (!(Test-Path "C:\build\xerces\x64\include\xercesc\util\XercesDefs.hpp")) {
+      & .\prepare_win_build_environment.ps1 -xerces -xalan -xmlsec -vstarget $vstarget
+    }
+
+    If (!(Test-Path "C:\build\zlib\x64\include\zlib.h")) {
+      & .\prepare_win_build_environment.ps1 -xsd -zlib -vstarget $vstarget
     }
 cache:
 - C:\OpenSSL-Win32.build -> prepare_win_build_environment.ps1
@@ -61,6 +65,8 @@ test_script:
     # https://github.com/datastax/cpp-driver/blob/master/appveyor.yml
 
     # Publish/Upload the results to AppVeyor (Tests tab in UI)
+
+    <#
 
     function UploadTest($testresult) {
       # Read and parse the Boost XML results
@@ -120,6 +126,8 @@ test_script:
     UploadTest ".\x64Debug\test\libdigidocpp.xml"
 
     UploadTest ".\x64RelWithDebInfo\test\libdigidocpp.xml"
+
+    #>
 artifacts:
 - path: '*.msi'
   name: MSI
