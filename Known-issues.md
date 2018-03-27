@@ -1,1 +1,0 @@
-~- TSL -s with xpath are not supported, for example Sweden and UK (IB-3962)~ Resolved with [61d811f7cc38ed7ff3769992e896150db6b2c537](open-eid/libdigidocpp/commit/61d811f7cc38ed7ff3769992e896150db6b2c537)
