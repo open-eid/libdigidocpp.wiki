@@ -1,5 +1,5 @@
 ```
-version: 3.13.2.{build}
+version: 3.13.6.{build}
 branches:
   except:
   - coverity_scan
@@ -35,8 +35,16 @@ install:
       Copy-Item c:\OpenSSL-Win64 c:\OpenSSL-Win64.build -recurse
     }
 
-    If (!(Test-Path "C:\build\xerces\x64\include\xercesc\util\XercesDefs.hpp")) {
-      & .\prepare_win_build_environment.ps1 -xerces -xalan -xmlsec -vstarget $vstarget
+    If (!(Test-Path "C:\build\xerces\x64\lib\xerces-c_3.lib")) {
+      & .\prepare_win_build_environment.ps1 -xerces -vstarget $vstarget
+    }
+
+    If (!(Test-Path "C:\build\xalan\c\Build\Win32\VC10\Release\Xalan-C_1.lib")) {
+      & .\prepare_win_build_environment.ps1 -xalan -vstarget $vstarget
+    }
+
+    If (!(Test-Path "C:\build\xmlsec\Build\X64\VC12\Release\xsec_1.lib")) {
+      & .\prepare_win_build_environment.ps1 -xmlsec -vstarget $vstarget
     }
 
     If (!(Test-Path "C:\build\zlib\x64\include\zlib.h")) {
@@ -45,7 +53,11 @@ install:
 cache:
 - C:\OpenSSL-Win32.build -> prepare_win_build_environment.ps1
 - C:\OpenSSL-Win64.build -> prepare_win_build_environment.ps1
-- C:\build -> prepare_win_build_environment.ps1
+- C:\build\zlib -> prepare_win_build_environment.ps1
+- C:\build\xsd -> prepare_win_build_environment.ps1
+- C:\build\xerces -> prepare_win_build_environment.ps1
+- C:\build\xalan -> prepare_win_build_environment.ps1
+- C:\build\xmlsec -> prepare_win_build_environment.ps1
 build_script:
 - ps: >-
     if ( Test-Path "C:\Program Files (x86)\MSBuild\14.0\bin\msbuild.exe" ) {
