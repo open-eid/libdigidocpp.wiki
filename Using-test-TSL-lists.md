@@ -9,7 +9,7 @@ Before using the test TSL:
 * Create an empty file named EE_T.xml in the TSL cache. TSL cache location depends on the operating system: 
   * Windows environment: %APPDATA%\digidocpp\tsl
   * Linux environment: $HOME/.digidocpp/tsl
-  * OSX environment: ~/Library/Containers/ee.ria.qdigidocclient/Data/Library/Application\ Support/RIA/qdigidocclient/
+  * OSX environment: ~/Library/Containers/ee.ria.qdigidoc4/Data/Library/Application Support/RIA/qdigidoc4/
 * Download TSL-i signing certificate from https://open-eid.github.io/test-TL/trusted-test-tsl.crt and save it to your file system. 
 
 ## Possibilities for using test TSL
