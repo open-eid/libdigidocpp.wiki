@@ -28,7 +28,7 @@ digidoc-tool.exe create --tslurl=https://open-eid.github.io/test-TL/tl-mp-test-E
 Compile the library with the following parameters:
 
 1. Set the TSL_URL cmake compilation parameter value as https://open-eid.github.io/test-TL/tl-mp-test-EE.xml
-2. Set the TSL_CERT1 cmake parameter value according to the trusted-test-tsl.crt certificate's location in your file system. 
+2. Set the TSL_CERTS cmake parameter value according to the trusted-test-tsl.crt certificate's location in your file system. 
 
 ### Extending configuration class
 See http://open-eid.github.io/libdigidocpp/manual.html#CA-settings
