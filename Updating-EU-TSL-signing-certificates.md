@@ -3,8 +3,13 @@ Trusted EU TSL signing certificates are used for validating the signature of the
 libdigidocpp library stores the trusted TSL signing certificates in a library.
 
 # In order to update the TSL certificates, do as follows:   
-* Copy the trusted EU TSL signing certificates from EU Trusted List of Trust Service Providers. The latest trusted EU TSL signing certificate is published [here](https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml) between Signature->KeyInfo->X509Data->X509Certificate tag and create file in PEM format trusted-tsl.crt.
-![Certificate](https://github.com/open-eid/digidoc4j/wiki/tsl_example.png)
+* Copy the trusted EU TSL signing certificates from EU Trusted List of Trust Service Providers. The latest trusted EU TSL signing certificate is published [here](https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml) between Signature->KeyInfo->X509Data->X509Certificate tag.
+![Certificate](https://github.com/open-eid/digidoc4j/wiki/tsl_example.png)  
+Create a file in PEM format. To do this open a text editor and paste the trusted EU TSL signing certificate there. Before certificate add ----- BEGIN CERTIFICATE ----- and after ----- END CERTIFICATE ----- lines. It should look like this:  
+-----BEGIN CERTIFICATE-----   
+(EU TSL signing certificate)   
+-----END CERTIFICATE-----  
+Save the file as trusted-tsl.crt.
 * C++ users extend configuration class digidoc::Conf::TSLCerts(). See more http://open-eid.github.io/libdigidocpp/manual.html#CA-settings
 * Java/C# users add additional certificate using DigiDocConf::addTSLCert()
 
