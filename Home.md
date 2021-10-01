@@ -12,12 +12,12 @@ For any commercial use, you should enter into a contract with a service provider
 
 * Take a look at the [examples](http://open-eid.github.io/libdigidocpp/manual.html#usage)
 * See the full libdigidocpp API [description](http://open-eid.github.io/libdigidocpp/)
-* Download the latest [release](https://github.com/open-eid/libdigidocpp/releases)
-* See the library [development guide](https://github.com/open-eid/libdigidocpp/wiki/DeveloperTips). Your contribution and pull requests are more than welcome
+* Download the latest [release](/open-eid/libdigidocpp/releases)
+* See the library [development guide](/open-eid/libdigidocpp/wiki/DeveloperTips). Your contribution and pull requests are more than welcome
 
 # Requirements
 
-* Build requirements as described in [README.md](https://github.com/open-eid/libdigidocpp/blob/master/README.md)
+* Build requirements as described in [README.md](/open-eid/libdigidocpp/blob/master/README.md)
 * Internet access to external verification services
 * EU TSL (European Commission's Trusted Status List) - https://ec.europa.eu/information_society/policy/esignature/trusted-list/tl-mp.xml
 * All the EU member states' TL servers referred in the EU TSL. Note that this list may change. (e.g. https://sr.riik.ee/tsl/estonian-tsl.xml, https://sede.minetur.gob.es/Prestadores/TSL/TSL.xml, https://www.viestintavirasto.fi/attachments/TSL-Ficora.xml etc.)
