@@ -5,7 +5,7 @@ For any commercial use, you should enter into a contract with a service provider
 
 # Features
 
-* Creating ASiC-E and BDOC containers
+* Creating ASiC-E containers
 * Validating ASiC-E, BDOC, ASIC-S and DDOC containers
 
 # How to use it
